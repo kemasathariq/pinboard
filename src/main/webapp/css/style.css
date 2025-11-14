@@ -1,0 +1,439 @@
+/*
+ * File CSS Utama untuk PinBoard
+ * Palet Warna: Dark Mode (seperti Instagram) dengan Aksen Biru Elektrik
+ * Background: #121212
+ * Surface (Cards/Navbar): #1E1E1E
+ * Text: #E0E0E0
+ * Accent: #38bdf8 (Electric Blue)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap');
+
+/* --- Reset & Global --- */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background-color: #121212;
+    color: #E0E0E0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: #38bdf8;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #7dd3fc;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* --- Navbar --- */
+.navbar {
+    width: 100%;
+    background-color: #1E1E1E;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #E0E0E0;
+    text-decoration: none;
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar .nav-links a {
+    text-decoration: none;
+    color: #E0E0E0;
+    font-weight: 500;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+    background-color: #333;
+}
+
+.navbar .nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar .auth-link {
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.navbar .auth-link.login-btn {
+    background-color: #333;
+    color: #E0E0E0;
+}
+.navbar .auth-link.login-btn:hover {
+    background-color: #444;
+}
+
+.navbar .auth-link.register-btn {
+    background-color: #38bdf8;
+    color: #121212;
+}
+.navbar .auth-link.register-btn:hover {
+    background-color: #7dd3fc;
+}
+
+.navbar .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #38bdf8;
+    color: #121212;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* --- Utility --- */
+.container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+/* --- Pin Grid (Pinterest Layout) --- */
+.pin-grid {
+    column-count: 5; /* Sesuaikan jumlah kolom */
+    column-gap: 1.5rem;
+}
+
+@media (max-width: 1400px) { .pin-grid { column-count: 4; } }
+@media (max-width: 992px) { .pin-grid { column-count: 3; } }
+@media (max-width: 768px) { .pin-grid { column-count: 2; } }
+@media (max-width: 576px) { .pin-grid { column-count: 1; } }
+
+.pin-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    break-inside: avoid; /* Kunci untuk layout masonry */
+}
+
+.pin-card {
+    background: transparent; /* Ubah agar lebih seamless */
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.pin-card:hover .pin-overlay {
+    opacity: 1;
+}
+
+.pin-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px; /* Membuat gambar rounded */
+}
+
+.pin-card .pin-title {
+    padding: 0.75rem 0.25rem 0;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #E0E0E0;
+}
+
+/* --- Form (Login, Register, Upload) --- */
+.form-container {
+    max-width: 450px;
+    margin: 2rem auto;
+    background: #1E1E1E;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.form-container h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.auth-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #aaa;
+}
+
+.auth-form .form-group input,
+.auth-form .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #333;
+    background-color: #121212;
+    color: #E0E0E0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.auth-form .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.auth-form .form-group input:focus,
+.auth-form .form-group textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+}
+
+.auth-form .btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #38bdf8;
+    color: #121212;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-form .btn-primary:hover {
+    background-color: #7dd3fc;
+}
+
+.form-container .form-switch-link {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* --- Halaman Detail Pin --- */
+.pin-detail-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    background: #1E1E1E;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: flex;
+    flex-wrap: wrap; /* Agar responsif */
+}
+
+.pin-detail-image {
+    flex-basis: 50%;
+    min-width: 300px; /* Agar tidak terlalu kecil */
+    flex-grow: 1;
+}
+
+.pin-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px 0 0 16px;
+}
+
+/* Penyesuaian untuk mobile */
+@media (max-width: 768px) {
+    .pin-detail-image img {
+        border-radius: 16px 16px 0 0;
+    }
+}
+
+.pin-detail-info {
+    flex-basis: 50%;
+    min-width: 300px;
+    flex-grow: 1;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.pin-detail-info h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+}
+
+.pin-detail-info p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #aaa;
+    flex-grow: 1;
+}
+
+.pin-detail-actions {
+    display: flex;
+    flex-wrap: wrap; /* Agar tombol responsif */
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.pin-detail-actions .btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.btn-primary-action {
+    background-color: #38bdf8;
+    color: #121212;
+}
+.btn-primary-action:hover {
+    background-color: #7dd3fc;
+}
+
+.btn-secondary-action {
+    background-color: #333;
+    color: #E0E0E0;
+}
+.btn-secondary-action:hover {
+    background-color: #444;
+}
+
+.btn-danger-action {
+    background-color: #e53e3e;
+    color: #E0E0E0;
+}
+.btn-danger-action:hover {
+    background-color: #fc8181;
+}
+
+
+/* --- Halaman Profil --- */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.profile-pic-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #38bdf8;
+    color: #121212;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 3rem;
+}
+
+.profile-header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.profile-header .profile-email {
+    color: #aaa;
+    margin-top: -0.5rem;
+}
+
+.profile-header .btn-edit-profile {
+    background-color: #333;
+    color: #E0E0E0;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+}
+.profile-header .btn-edit-profile:hover {
+    background-color: #444;
+}
+
+.profile-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    border-bottom: 1px solid #333;
+    margin-bottom: 2rem;
+}
+
+.profile-tabs .tab-link {
+    padding: 1rem;
+    font-weight: 500;
+    color: #aaa;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+.profile-tabs .tab-link.active {
+    color: #E0E0E0;
+    border-bottom-color: #38bdf8;
+}
+
+/* Tampilkan grid yang aktif */
+.tab-content .pin-grid {
+    display: none; /* Sembunyikan semua grid by default */
+    column-count: 5; /* Pastikan grid di profile juga masonry */
+}
+.tab-content .pin-grid.active {
+    display: block; /* Tampilkan hanya yang aktif */
+}
+
+@media (max-width: 1400px) { .tab-content .pin-grid { column-count: 4; } }
+@media (max-width: 992px) { .tab-content .pin-grid { column-count: 3; } }
+@media (max-width: 768px) { .tab-content .pin-grid { column-count: 2; } }
+@media (max-width: 576px) { .tab-content .pin-grid { column-count: 1; } }
